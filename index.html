@@ -1,0 +1,1840 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ramya P — DevOps / SRE Engineer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Syne:wght@400;600;800&display=swap" rel="stylesheet" />
+  <style>
+ /* PROFESSIONAL PURPLE DEVOPS THEME */
+
+:root {
+
+  /* Background Colors */
+  --bg: #140f1f;              /* Deep Purple Background */
+  --surface: #1d1630;         /* Section Background */
+  --card: #2a1f45;            /* Card Background */
+
+  /* Accent Colors */
+  --accent: #c084fc;          /* Soft Purple */
+  --accent2: #a855f7;         /* Main Purple */
+  --accent3: #7c3aed;         /* Deep Purple */
+
+  /* Text Colors */
+  --text: #f8fafc;
+  --muted: #b4bcd0;
+
+  /* Borders & Glow */
+  --border: rgba(192, 132, 252, 0.18);
+  --glow: 0 0 40px rgba(168, 85, 247, 0.22);
+
+}
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Syne', sans-serif;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* ── GRID BACKGROUND ── */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(0,229,255,0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0,229,255,0.03) 1px, transparent 1px);
+      background-size: 60px 60px;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      padding: 1rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(10,14,23,0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      z-index: 100;
+    }
+
+    .nav-brand {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.9rem;
+      color: var(--accent);
+      letter-spacing: 0.05em;
+    }
+
+    .nav-links { display: flex; gap: 2rem; }
+    .nav-links a {
+      font-size: 0.8rem;
+      font-family: 'Space Mono', monospace;
+      color: var(--muted);
+      text-decoration: none;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--accent); }
+
+    /* ── SECTIONS ── */
+    section { position: relative; z-index: 1; }
+
+    /* ── HERO ── */
+#hero {
+    min-height: 100vh;
+
+    display: flex;
+    align-items: center;
+
+    padding: 6rem 2rem 4rem;
+
+    max-width: 1250px;
+
+    margin: 0 auto;
+}
+
+/* GRID */
+.hero-grid {
+    display: grid;
+
+    grid-template-columns: 1.2fr 0.8fr;
+
+    gap: 70px;
+
+    align-items: center;
+
+    width: 100%;
+}
+
+/* LEFT */
+.hero-left {
+    max-width: 720px;
+}
+
+/* TAG */
+.hero-tag {
+    font-family: 'Space Mono', monospace;
+
+    font-size: 0.75rem;
+
+    color: var(--accent);
+
+    letter-spacing: 0.2em;
+
+    text-transform: uppercase;
+
+    margin-bottom: 1.5rem;
+
+    display: flex;
+    align-items: center;
+
+    gap: 0.75rem;
+}
+
+.hero-tag::before {
+    content: '';
+
+    display: inline-block;
+
+    width: 40px;
+    height: 1px;
+
+    background: var(--accent);
+}
+
+/* TITLE */
+.hero-title {
+    margin-bottom: 10px;
+}
+
+.name {
+    display: block;
+
+    font-size: clamp(3rem, 7vw, 5.5rem);
+
+    font-weight: 800;
+
+    line-height: 1.05;
+
+    letter-spacing: -0.02em;
+
+    color: var(--text);
+}
+
+/* ROLE */
+.hero-role {
+    font-size: clamp(1.8rem, 4vw, 3rem);
+
+    font-weight: 700;
+
+    margin-bottom: 1.5rem;
+
+    background: linear-gradient(
+        135deg,
+        var(--accent),
+        var(--accent2)
+    );
+
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+
+    background-clip: text;
+}
+
+/* DESCRIPTION */
+.hero-desc {
+    font-size: 1.05rem;
+
+    color: var(--muted);
+
+    max-width: 620px;
+
+    margin-bottom: 2.5rem;
+
+    line-height: 1.9;
+}
+
+/* BUTTONS */
+.hero-ctas {
+    display: flex;
+
+    gap: 1rem;
+
+    flex-wrap: wrap;
+}
+
+/* BUTTON */
+.btn {
+    padding: 0.8rem 1.8rem;
+
+    border-radius: 10px;
+
+    font-family: 'Space Mono', monospace;
+
+    font-size: 0.8rem;
+
+    letter-spacing: 0.08em;
+
+    text-decoration: none;
+
+    cursor: pointer;
+
+    transition: all 0.25s ease;
+
+    display: inline-flex;
+
+    align-items: center;
+
+    gap: 0.5rem;
+}
+
+/* PRIMARY */
+.btn-primary {
+    background: var(--accent);
+
+    color: #ffffff;
+
+    border: none;
+
+    font-weight: 700;
+}
+
+.btn-primary:hover {
+    transform: translateY(-3px);
+
+    box-shadow: var(--glow);
+}
+
+/* GHOST */
+.btn-ghost {
+    background: transparent;
+
+    color: var(--accent);
+
+    border: 1px solid var(--accent);
+}
+
+.btn-ghost:hover {
+    background: rgba(168, 85, 247, 0.08);
+}
+
+/* RIGHT SIDE */
+.hero-right {
+    display: flex;
+    justify-content: center;
+}
+
+/* STATS GRID */
+.hero-stats {
+    display: grid;
+
+    grid-template-columns: repeat(2, 1fr);
+
+    gap: 20px;
+
+    width: 100%;
+}
+
+/* STAT CARD */
+.stat-card {
+    background: var(--card);
+
+    border: 1px solid var(--border);
+
+    border-radius: 22px;
+
+    padding: 30px 24px;
+
+    text-align: center;
+
+    transition: all 0.3s ease;
+
+    box-shadow: var(--glow);
+}
+
+/* HOVER */
+.stat-card:hover {
+    transform: translateY(-6px);
+
+    border-color: var(--accent);
+}
+
+/* NUMBER */
+.stat-num {
+    font-size: 2.2rem;
+
+    font-weight: 800;
+
+    color: var(--accent);
+
+    display: block;
+
+    margin-bottom: 10px;
+
+    font-family: 'Space Mono', monospace;
+}
+
+/* LABEL */
+.stat-label {
+    font-size: 0.8rem;
+
+    color: var(--muted);
+
+    letter-spacing: 0.08em;
+
+    text-transform: uppercase;
+}
+
+/* MOBILE */
+@media (max-width: 992px) {
+
+    .hero-grid {
+        grid-template-columns: 1fr;
+
+        text-align: center;
+    }
+
+    .hero-left {
+        margin: 0 auto;
+    }
+
+    .hero-desc {
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .hero-ctas {
+        justify-content: center;
+    }
+
+}
+
+    /* ── CONTAINER ── */
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 5rem 2rem;
+    }
+
+    /* ── SECTION HEADER ── */
+    .section-header {
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+      margin-bottom: 3rem;
+    }
+
+    .section-num {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.75rem;
+      color: var(--accent);
+      letter-spacing: 0.15em;
+    }
+
+    .section-line {
+      flex: 1;
+      height: 1px;
+      background: var(--border);
+      max-width: 80px;
+    }
+
+    h2 {
+      font-size: 2.2rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    /* ── SKILLS ── */
+    #skills { background: var(--surface); }
+
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .skill-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1.5rem;
+      transition: border-color 0.25s, transform 0.25s;
+    }
+
+    .skill-card:hover {
+      border-color: var(--accent);
+      transform: translateY(-3px);
+      box-shadow: var(--glow);
+    }
+
+    .skill-card-icon {
+      font-size: 1.6rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .skill-card h3 {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--accent);
+      font-family: 'Space Mono', monospace;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 0.75rem;
+    }
+
+    .skill-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+    }
+
+    .tag {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.65rem;
+      padding: 0.25rem 0.6rem;
+      border-radius: 3px;
+      background: rgba(0,229,255,0.07);
+      color: var(--text);
+      border: 1px solid var(--border);
+      white-space: nowrap;
+    }
+
+    /* ── EXPERIENCE ── */
+    .timeline { position: relative; }
+
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 1px;
+      background: linear-gradient(to bottom, var(--accent), var(--accent2), transparent);
+    }
+
+    .tl-item {
+      padding-left: 2.5rem;
+      margin-bottom: 3rem;
+      position: relative;
+    }
+
+    .tl-item::before {
+      content: '';
+      position: absolute;
+      left: -4px;
+      top: 6px;
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 12px var(--accent);
+    }
+
+    .tl-date {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.72rem;
+      color: var(--accent);
+      letter-spacing: 0.1em;
+      margin-bottom: 0.4rem;
+    }
+
+    .tl-company {
+      font-size: 1.2rem;
+      font-weight: 800;
+      margin-bottom: 0.2rem;
+    }
+
+    .tl-role {
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-bottom: 1rem;
+      font-family: 'Space Mono', monospace;
+    }
+
+    .tl-bullets {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .tl-bullets li {
+      font-size: 0.9rem;
+      color: var(--muted);
+      padding-left: 1.2rem;
+      position: relative;
+      line-height: 1.6;
+    }
+
+    .tl-bullets li::before {
+      content: '▸';
+      position: absolute;
+      left: 0;
+      color: var(--accent3);
+    }
+
+    /* CERTIFICATION LAYOUT */
+.cert-layout {
+    display: grid;
+    grid-template-columns: 0.9fr 1.1fr;
+    gap: 50px;
+    align-items: start;
+    margin-top: 50px;
+}
+
+/* EDUCATION PANEL */
+.education-panel {
+    background: var(--card);
+
+    border: 1px solid var(--border);
+
+    border-radius: 24px;
+
+    padding: 35px 30px;
+
+    text-align: center;
+
+    box-shadow: var(--glow);
+}
+
+/* EDUCATION ICON */
+.education-icon {
+    width: 80px;
+    height: 80px;
+
+    margin: 0 auto 24px;
+
+    border-radius: 20px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: rgba(168, 85, 247, 0.12);
+
+    font-size: 38px;
+}
+
+/* EDUCATION TITLE */
+.education-panel h3 {
+    color: var(--text);
+
+    font-size: 24px;
+
+    margin-bottom: 12px;
+}
+
+/* EDUCATION TEXT */
+.education-panel p {
+    color: var(--muted);
+
+    margin-bottom: 20px;
+
+    font-size: 15px;
+}
+
+/* BADGE */
+.education-badge {
+    display: inline-block;
+
+    padding: 8px 18px;
+
+    border-radius: 999px;
+
+    background: rgba(168, 85, 247, 0.15);
+
+    color: var(--accent);
+
+    font-size: 13px;
+
+    font-weight: 600;
+}
+
+/* TIMELINE */
+.cert-timeline {
+    position: relative;
+
+    padding-left: 30px;
+}
+
+/* LINE */
+.cert-timeline::before {
+    content: '';
+
+    position: absolute;
+
+    left: 5px;
+    top: 0;
+    bottom: 0;
+
+    width: 2px;
+
+    background: linear-gradient(
+        to bottom,
+        var(--accent),
+        transparent
+    );
+}
+
+/* ITEM */
+.cert-item {
+    position: relative;
+
+    margin-bottom: 40px;
+}
+
+/* DOT */
+.cert-dot {
+    position: absolute;
+
+    left: -30px;
+    top: 7px;
+
+    width: 12px;
+    height: 12px;
+
+    border-radius: 50%;
+
+    background: var(--accent);
+
+    box-shadow: 0 0 15px var(--accent);
+}
+
+/* CONTENT */
+.cert-content h4 {
+    color: var(--text);
+
+    font-size: 18px;
+
+    margin-bottom: 8px;
+}
+
+.cert-content span {
+    color: var(--muted);
+
+    font-size: 14px;
+}
+
+/* MOBILE */
+@media (max-width: 992px) {
+
+    .cert-layout {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+    /* ── CONTACT ── */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+      align-items: center;
+    }
+
+    .contact-text h2 { margin-bottom: 1rem; }
+
+    .contact-text p {
+      color: var(--muted);
+      font-size: 0.95rem;
+      line-height: 1.8;
+      margin-bottom: 2rem;
+    }
+
+    .contact-links {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .contact-link {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      text-decoration: none;
+      color: var(--text);
+      font-family: 'Space Mono', monospace;
+      font-size: 0.8rem;
+      padding: 1rem 1.25rem;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    /* COMPACT CERTIFICATION GRID */
+.cert-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+    margin-top: 45px;
+}
+
+/* COMPACT BOX */
+.cert-box {
+    background: var(--card);
+
+    border: 1px solid var(--border);
+
+    border-radius: 18px;
+
+    padding: 22px;
+
+    transition: all 0.3s ease;
+
+    box-shadow: var(--glow);
+}
+
+/* HOVER */
+.cert-box:hover {
+    transform: translateY(-5px);
+    border-color: var(--accent);
+}
+
+/* SMALL SYMBOL */
+.cert-symbol {
+    width: 55px;
+    height: 55px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 14px;
+
+    background: rgba(168, 85, 247, 0.12);
+
+    font-size: 26px;
+
+    margin-bottom: 18px;
+}
+
+/* TITLE */
+.cert-box h3 {
+    color: var(--text);
+
+    font-size: 18px;
+
+    margin-bottom: 8px;
+
+    line-height: 1.5;
+}
+
+/* TEXT */
+.cert-box p {
+    color: var(--muted);
+
+    font-size: 14px;
+
+    margin-bottom: 14px;
+}
+
+/* BADGE */
+.cert-badge {
+    display: inline-block;
+
+    padding: 6px 14px;
+
+    border-radius: 999px;
+
+    background: rgba(168, 85, 247, 0.14);
+
+    color: var(--accent);
+
+    font-size: 12px;
+    font-weight: 600;
+}
+
+/* MOBILE */
+@media (max-width: 768px) {
+
+    .cert-grid {
+        grid-template-columns: 1fr;
+    }
+
+}
+/* CORE EXPERTISE */
+.expertise-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+    margin-top: 35px;
+}
+
+/* CARD */
+.expertise-card {
+    background: rgba(22, 27, 46, 0.9);
+
+    border: 1px solid var(--border);
+
+    border-radius: 18px;
+
+    padding: 24px 20px;
+
+    text-align: center;
+
+    transition: all 0.3s ease;
+}
+
+/* HOVER */
+.expertise-card:hover {
+    transform: translateY(-5px);
+
+    border-color: var(--accent);
+
+    box-shadow: var(--glow);
+}
+
+/* ICON */
+.expertise-icon {
+    font-size: 28px;
+
+    margin-bottom: 14px;
+
+    color: var(--accent);
+}
+
+/* TITLE */
+.expertise-card h3 {
+    font-size: 18px;
+
+    color: var(--text);
+
+    margin-bottom: 8px;
+
+    font-weight: 700;
+
+    line-height: 1.4;
+}
+
+/* DESCRIPTION */
+.expertise-card p {
+    color: var(--muted);
+
+    font-size: 14px;
+
+    line-height: 1.6;
+
+    margin: 0;
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+
+    .expertise-grid {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+    .contact-link:hover {
+      border-color: var(--accent);
+      box-shadow: var(--glow);
+    }
+
+    .contact-link-icon { font-size: 1.2rem; }
+
+    /* ── FOOTER ── */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 2rem;
+      text-align: center;
+      font-family: 'Space Mono', monospace;
+      font-size: 0.72rem;
+      color: var(--muted);
+    }
+
+    /* ── ANIMATIONS ── */
+    .fade-in {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+    .fade-in.visible {
+      opacity: 1;
+      transform: none;
+    }
+
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+      .contact-grid { grid-template-columns: 1fr; }
+      .hero-stats { gap: 1.5rem; flex-wrap: wrap; }
+      h1 { font-size: 2.4rem; }
+    }
+    /* ABOUT SECTION LAYOUT */
+.about-grid {
+    display: grid;
+    grid-template-columns: 1.4fr 0.9fr;
+    gap: 50px;
+    align-items: start;
+    margin-top: 50px;
+}
+
+/* LEFT TEXT */
+.about-text p {
+    color: var(--muted);
+    font-size: 15px;
+    line-height: 1.9;
+    margin-bottom: 22px;
+}
+
+/* HIGHLIGHT TEXT */
+.highlight {
+    color: var(--accent);
+    font-weight: 700;
+}
+
+/* RIGHT TIMELINE */
+.about-timeline {
+    background: var(--card);
+
+    border: 1px solid var(--border);
+
+    border-radius: 22px;
+
+    padding: 30px;
+
+    position: sticky;
+    top: 100px;
+
+    box-shadow: var(--glow);
+}
+
+/* TIMELINE TITLE */
+.about-timeline h3 {
+    color: var(--accent);
+
+    font-size: 24px;
+
+    margin-bottom: 30px;
+}
+
+/* TIMELINE ITEM */
+.timeline-item {
+    display: flex;
+
+    gap: 16px;
+
+    margin-bottom: 26px;
+}
+
+/* DOT */
+.timeline-dot {
+    width: 12px;
+    height: 12px;
+
+    border-radius: 50%;
+
+    background: var(--accent);
+
+    margin-top: 7px;
+
+    flex-shrink: 0;
+
+    box-shadow: 0 0 15px var(--accent);
+}
+
+/* CONTENT */
+.timeline-content h4 {
+    color: var(--text);
+
+    font-size: 15px;
+
+    line-height: 1.5;
+
+    margin-bottom: 6px;
+}
+
+.timeline-content span {
+    color: var(--muted);
+
+    font-size: 13px;
+}
+
+/* MOBILE */
+@media (max-width: 992px) {
+
+    .about-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .about-timeline {
+        position: relative;
+        top: unset;
+    }
+
+}
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <span class="nav-brand">ramya_p.sh</span>
+    <div class="nav-links">
+      <a href="#skills">Skills</a>
+      <a href="#experience">Experience</a>
+      <a href="#certifications">Certs</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+<section id="hero">
+
+  <div class="container">
+
+    <div class="hero-grid">
+
+      <!-- LEFT SIDE -->
+      <div class="hero-left">
+
+        <div class="hero-tag">
+          Available for Opportunities
+        </div>
+
+        <h1 class="hero-title">
+          <span class="name">Ramya Pola</span>
+        </h1>
+
+        <h2 class="hero-role">
+          DevOps &amp; SRE Engineer
+        </h2>
+
+        <p class="hero-desc">
+          6+ years of experience building scalable cloud platforms,
+          automating infrastructure, and implementing DevSecOps
+          and Site Reliability Engineering practices across AWS,
+          Azure, and GCP — focused on reliability, security,
+          automation, and modern cloud-native operations.
+        </p>
+
+        <div class="hero-ctas">
+          <a href="mailto:srp3364@gmail.com"
+             class="btn btn-primary">
+
+             ✉ Get in Touch
+          </a>
+
+          <a href="https://www.linkedin.com/in/ramya-p-632572234"
+             target="_blank"
+             class="btn btn-ghost">
+
+             LinkedIn ↗
+          </a>
+        </div>
+
+      </div>
+
+      <!-- RIGHT SIDE -->
+      <div class="hero-right">
+
+        <div class="hero-stats">
+
+          <div class="stat-card">
+            <span class="stat-num">6+</span>
+            <span class="stat-label">Years Experience</span>
+          </div>
+
+          <div class="stat-card">
+            <span class="stat-num">3</span>
+            <span class="stat-label">Certifications</span>
+          </div>
+
+          <div class="stat-card">
+            <span class="stat-num">99.9%</span>
+            <span class="stat-label">SLA Target</span>
+          </div>
+
+          <div class="stat-card">
+            <span class="stat-num">3</span>
+            <span class="stat-label">Cloud Platforms</span>
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+  <!-- WHO I AM -->
+<section id="about">
+  <div class="container">
+
+    <div class="section-header fade-in">
+      <span class="section-num">00</span>
+      <div class="section-line"></div>
+      <h2>Who I Am</h2>
+    </div>
+
+    <div class="about-grid">
+
+      <!-- LEFT SIDE -->
+      <div class="about-text fade-in">
+
+        <p>
+          I’m a <span class="highlight">DevOps Engineer, DevSecOps Engineer, Site Reliability Engineer (SRE), and Cloud Engineer</span>
+          with 6+ years of experience building secure, scalable, and highly available
+          cloud-native platforms across AWS, Azure, and Google Cloud Platform.
+        </p>
+
+        <p>
+          I specialize in Kubernetes, Terraform, CI/CD automation,
+          Infrastructure as Code, observability, DevSecOps,
+          and production reliability engineering for enterprise environments.
+        </p>
+
+        <p>
+          I’ve supported healthcare, financial services, SaaS,
+          and cloud modernization platforms with strong focus on automation,
+          security, scalability, and operational excellence.
+        </p>
+
+        <!-- CORE EXPERTISE -->
+        <div class="expertise-grid">
+
+          <!-- Card 1 -->
+          <div class="expertise-card fade-in">
+            <div class="expertise-icon">☁️</div>
+
+            <h3>Multi-Cloud</h3>
+
+            <p>
+              AWS / Azure / GCP
+            </p>
+          </div>
+
+          <!-- Card 2 -->
+          <div class="expertise-card fade-in">
+            <div class="expertise-icon">🔐</div>
+
+            <h3>DevSecOps</h3>
+
+            <p>
+              Security & Compliance
+            </p>
+          </div>
+
+          <!-- Card 3 -->
+          <div class="expertise-card fade-in">
+            <div class="expertise-icon">☸️</div>
+
+            <h3>GitOps & Kubernetes</h3>
+
+            <p>
+              Automation & Orchestration
+            </p>
+          </div>
+
+          <!-- Card 4 -->
+          <div class="expertise-card fade-in">
+            <div class="expertise-icon">📈</div>
+
+            <h3>SRE & MTTR</h3>
+
+            <p>
+              Reliability Optimization
+            </p>
+          </div>
+
+        </div>
+
+      </div>
+
+      <!-- RIGHT SIDE -->
+      <div class="about-timeline fade-in">
+
+        <h3>Career Timeline</h3>
+
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+
+          <div class="timeline-content">
+            <h4>DevSecOps &amp; SRE Engineer — UnitedHealth Group</h4>
+            <span>Feb 2025 – Present · USA</span>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+
+          <div class="timeline-content">
+            <h4>Site Reliability Engineer — Apple</h4>
+            <span>Aug 2024 – Dec 2024 · USA</span>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+
+          <div class="timeline-content">
+            <h4>Master’s in Computer Science — YSU</h4>
+            <span>2025 · GPA 4.0 / 4.0</span>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+
+          <div class="timeline-content">
+            <h4>DevOps &amp; SRE Senior Engineer — JPMorgan Chase</h4>
+            <span>Jun 2021 – Aug 2023</span>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+
+          <div class="timeline-content">
+            <h4>DevOps / Cloud Engineer — Claw Technologies</h4>
+            <span>Aug 2018 – Jun 2021</span>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+</section>
+
+  <!-- SKILLS -->
+<section id="skills">
+  <div class="container">
+
+    <div class="section-header fade-in">
+      <span class="section-num">01</span>
+      <div class="section-line"></div>
+      <h2>Technical Skills</h2>
+    </div>
+
+    <div class="skills-grid">
+
+      <!-- CLOUD -->
+      <div class="skill-card fade-in">
+        <div class="skill-card-icon">☁️</div>
+
+        <h3>Cloud Platforms</h3>
+
+        <div class="skill-tags">
+          <span class="tag">AWS EC2</span>
+          <span class="tag">AWS Lambda</span>
+          <span class="tag">AWS Bedrock</span>
+          <span class="tag">S3</span>
+          <span class="tag">RDS</span>
+          <span class="tag">VPC</span>
+          <span class="tag">IAM</span>
+          <span class="tag">CloudFront</span>
+          <span class="tag">API Gateway</span>
+
+          <span class="tag">Azure DevOps</span>
+          <span class="tag">AKS</span>
+          <span class="tag">Azure AD</span>
+          <span class="tag">Azure Monitor</span>
+
+          <span class="tag">GCP</span>
+          <span class="tag">GKE</span>
+          <span class="tag">Cloud Run</span>
+        </div>
+      </div>
+
+      <!-- CICD -->
+      <div class="skill-card fade-in">
+        <div class="skill-card-icon">🔁</div>
+
+        <h3>CI/CD &amp; Pipelines</h3>
+
+        <div class="skill-tags">
+          <span class="tag">GitHub Actions</span>
+          <span class="tag">Jenkins</span>
+          <span class="tag">GitLab CI/CD</span>
+          <span class="tag">Azure Pipelines</span>
+          <span class="tag">Spinnaker</span>
+          <span class="tag">Cloud Build</span>
+          <span class="tag">Bamboo</span>
+          <span class="tag">ArgoCD</span>
+          <span class="tag">GitOps</span>
+          <span class="tag">Octopus Deploy</span>
+        </div>
+      </div>
+
+      <!-- IAC -->
+      <div class="skill-card fade-in">
+        <div class="skill-card-icon">🏗️</div>
+
+        <h3>Infrastructure as Code</h3>
+
+        <div class="skill-tags">
+          <span class="tag">Terraform</span>
+          <span class="tag">Terragrunt</span>
+          <span class="tag">ARM Templates</span>
+          <span class="tag">CloudFormation</span>
+          <span class="tag">AWS CDK</span>
+          <span class="tag">Bicep</span>
+          <span class="tag">Ansible</span>
+          <span class="tag">Chef</span>
+          <span class="tag">Puppet</span>
+          <span class="tag">Packer</span>
+        </div>
+      </div>
+
+      <!-- CONTAINERS -->
+      <div class="skill-card fade-in">
+        <div class="skill-card-icon">🐳</div>
+
+        <h3>Containers &amp; Orchestration</h3>
+
+        <div class="skill-tags">
+          <span class="tag">Docker</span>
+          <span class="tag">Kubernetes</span>
+          <span class="tag">Helm</span>
+          <span class="tag">AKS</span>
+          <span class="tag">EKS</span>
+          <span class="tag">GKE</span>
+          <span class="tag">OpenShift</span>
+          <span class="tag">Istio</span>
+          <span class="tag">NGINX Ingress</span>
+          <span class="tag">Argo Rollouts</span>
+        </div>
+      </div>
+
+      <!-- DEVSECOPS -->
+      <div class="skill-card fade-in">
+        <div class="skill-card-icon">🔐</div>
+
+        <h3>DevSecOps</h3>
+
+        <div class="skill-tags">
+          <span class="tag">SAST</span>
+          <span class="tag">SCA</span>
+          <span class="tag">DAST</span>
+          <span class="tag">SBOM</span>
+          <span class="tag">SPDX</span>
+          <span class="tag">CycloneDX</span>
+          <span class="tag">Trivy</span>
+          <span class="tag">Grype</span>
+          <span class="tag">Snyk</span>
+          <span class="tag">SonarQube</span>
+          <span class="tag">OPA</span>
+          <span class="tag">Checkov</span>
+          <span class="tag">Vault</span>
+          <span class="tag">SLSA</span>
+          <span class="tag">Zero-Trust</span>
+        </div>
+      </div>
+
+      <!-- OBSERVABILITY -->
+      <div class="skill-card fade-in">
+        <div class="skill-card-icon">📊</div>
+
+        <h3>Monitoring &amp; Observability</h3>
+
+        <div class="skill-tags">
+          <span class="tag">Datadog</span>
+          <span class="tag">Grafana</span>
+          <span class="tag">Prometheus</span>
+          <span class="tag">OpenTelemetry</span>
+          <span class="tag">ELK Stack</span>
+          <span class="tag">CloudWatch</span>
+          <span class="tag">Splunk</span>
+          <span class="tag">Dynatrace</span>
+          <span class="tag">PagerDuty</span>
+          <span class="tag">Log Analytics</span>
+        </div>
+      </div>
+
+      <!-- SCRIPTING -->
+      <div class="skill-card fade-in">
+        <div class="skill-card-icon">💻</div>
+
+        <h3>Scripting &amp; Languages</h3>
+
+        <div class="skill-tags">
+          <span class="tag">Python</span>
+          <span class="tag">Bash</span>
+          <span class="tag">PowerShell</span>
+          <span class="tag">Groovy</span>
+          <span class="tag">YAML</span>
+          <span class="tag">Node.js</span>
+          <span class="tag">TypeScript</span>
+        </div>
+      </div>
+
+      <!-- DATABASES -->
+      <div class="skill-card fade-in">
+        <div class="skill-card-icon">🗄️</div>
+
+        <h3>Databases</h3>
+
+        <div class="skill-tags">
+          <span class="tag">PostgreSQL</span>
+          <span class="tag">SQL Server</span>
+          <span class="tag">DynamoDB</span>
+          <span class="tag">Redshift</span>
+          <span class="tag">MongoDB</span>
+          <span class="tag">CosmosDB</span>
+          <span class="tag">ElastiCache</span>
+        </div>
+      </div>
+
+      <!-- AI -->
+      <div class="skill-card fade-in">
+        <div class="skill-card-icon">🤖</div>
+
+        <h3>AI &amp; Automation</h3>
+
+        <div class="skill-tags">
+          <span class="tag">AWS Bedrock</span>
+          <span class="tag">OpenAI APIs</span>
+          <span class="tag">FastAPI</span>
+          <span class="tag">LLM Workflows</span>
+          <span class="tag">RAG</span>
+          <span class="tag">Automation</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+  <!-- EXPERIENCE -->
+  <section id="experience">
+    <div class="container">
+      <div class="section-header fade-in">
+        <span class="section-num">02</span>
+        <div class="section-line"></div>
+        <h2>Experience</h2>
+      </div>
+
+      <div class="timeline">
+
+        <div class="tl-item fade-in">
+          <div class="tl-date">FEB 2025 — PRESENT</div>
+          <div class="tl-company">UnitedHealth Group</div>
+          <div class="tl-role">DevSecOps &amp; Site Reliability Engineer</div>
+          <ul class="tl-bullets">
+            <li>Built secure CI/CD pipelines using GitHub Actions, GitLab CI/CD, Jenkins &amp; Azure DevOps</li>
+            <li>Designed artifact signing, promotion gates &amp; provenance tracking to meet SLSA compliance</li>
+            <li>Integrated SAST, SCA &amp; SBOM generation — enforcing supply chain security across all releases</li>
+            <li>Enforced policy-as-code via OPA, Checkov &amp; Sentinel; championed zero-trust CI/CD secrets management</li>
+            <li>Owned end-to-end incident lifecycle — intake, triage, RCA — driving down recurring production issues</li>
+            <li>Supported 99.9% SLA uptime across highly-available SaaS platforms in distributed cloud environments</li>
+          </ul>
+        </div>
+
+        <div class="tl-item fade-in">
+          <div class="tl-date">AUG 2024 — DEC 2024</div>
+          <div class="tl-company">Apple</div>
+          <div class="tl-role">Site Reliability Engineer / Cloud Engineer</div>
+          <ul class="tl-bullets">
+            <li>Developed AWS Lambda pipelines integrating API Gateway, DynamoDB &amp; S3 for event-driven automation</li>
+            <li>Built AI/LLM-powered workflows using AWS Bedrock &amp; RAG architectures with vector search</li>
+            <li>Supported MLOps workloads via MLflow, Kubeflow &amp; Airflow for scalable model orchestration</li>
+            <li>Reduced incident response time by 25% through Grafana / CloudWatch dashboards monitoring query latency</li>
+            <li>Administered RDS PostgreSQL &amp; Redshift clusters with automated backup &amp; disaster-recovery procedures</li>
+            <li>Participated in 24/7 on-call rotation, partnering with Datadog, ELK &amp; PagerDuty for high availability</li>
+          </ul>
+        </div>
+
+        <div class="tl-item fade-in">
+          <div class="tl-date">JAN 2024 — AUG 2024</div>
+          <div class="tl-company">Youngstown State University</div>
+          <div class="tl-role">Teaching Assistant — Cloud Computing</div>
+          <ul class="tl-bullets">
+            <li>Assisted faculty in teaching Cloud Computing: IaaS/PaaS/SaaS, virtualization, and AWS &amp; Azure labs</li>
+            <li>Guided students through Docker containerization and introductory CI/CD deployment workflows</li>
+          </ul>
+        </div>
+
+        <div class="tl-item fade-in">
+          <div class="tl-date">JUN 2021 — AUG 2023</div>
+          <div class="tl-company">JPMorganChase</div>
+          <div class="tl-role">DevOps &amp; SRE Senior Engineer</div>
+          <ul class="tl-bullets">
+            <li>Implemented full CI/CD pipelines with Docker, Jenkins, GitHub &amp; Azure Container Service</li>
+            <li>Reduced application latency by 20% through Linux kernel and network tuning</li>
+            <li>Reduced cloud spend by 18% through GCP budget alerts and lifecycle automation pipelines</li>
+            <li>Configured Kafka with SSL, SASL authentication &amp; ACLs for secure high-throughput data streaming</li>
+            <li>Deployed AKS clusters via Terraform &amp; ARM Templates; managed Kubernetes workloads with Helm</li>
+          </ul>
+        </div>
+
+        <div class="tl-item fade-in">
+          <div class="tl-date">AUG 2018 — JUN 2021</div>
+          <div class="tl-company">Claw Technologies Pvt</div>
+          <div class="tl-role">DevOps / Cloud Engineer</div>
+          <ul class="tl-bullets">
+            <li>Designed AWS infrastructure: EC2, S3, RDS, VPC, IAM, Auto Scaling, CloudFront</li>
+            <li>Implemented serverless architecture using API Gateway, Lambda &amp; DynamoDB</li>
+            <li>Broke 70% of legacy monolithic apps into microservices via Kubernetes pod deployments</li>
+            <li>Automated database deployment validation &amp; rollback via Git-integrated CI/CD for PostgreSQL &amp; Aurora</li>
+          </ul>
+        </div>
+
+      </div>
+    </div>
+  </section>
+  <!-- INNOVATION PROJECTS -->
+<section id="future-projects">
+  <div class="container">
+
+    <div class="section-header fade-in">
+      <span class="section-num">04</span>
+      <div class="section-line"></div>
+      <h2>Innovation Projects</h2>
+    </div>
+
+    <div class="skills-grid">
+
+      <!-- Project 1 -->
+      <div class="skill-card fade-in">
+        <div class="skill-card-icon">🤖</div>
+
+        <h3>AI-Powered Incident Intelligence</h3>
+
+        <div class="skill-tags">
+          <span class="tag">AWS Bedrock</span>
+          <span class="tag">OpenAI APIs</span>
+          <span class="tag">Python</span>
+          <span class="tag">Kubernetes</span>
+          <span class="tag">Grafana</span>
+          <span class="tag">LLM Workflows</span>
+        </div>
+
+        <p class="project-desc">
+          AI-driven SRE workflows for intelligent incident analysis,
+          automated remediation, and operational insights.
+        </p>
+      </div>
+
+      <!-- Project 2 -->
+      <div class="skill-card fade-in">
+        <div class="skill-card-icon">☸️</div>
+
+        <h3>Enterprise GitOps Platform</h3>
+
+        <div class="skill-tags">
+          <span class="tag">ArgoCD</span>
+          <span class="tag">Terraform</span>
+          <span class="tag">Helm</span>
+          <span class="tag">Kubernetes</span>
+          <span class="tag">Azure DevOps</span>
+          <span class="tag">GitOps</span>
+        </div>
+
+        <p class="project-desc">
+          Scalable GitOps deployment platform with automated rollbacks,
+          policy enforcement, and secure CI/CD orchestration.
+        </p>
+      </div>
+
+      <!-- Project 3 -->
+      <div class="skill-card fade-in">
+        <div class="skill-card-icon">📊</div>
+
+        <h3>Cloud Cost Optimization Platform</h3>
+
+        <div class="skill-tags">
+          <span class="tag">AWS</span>
+          <span class="tag">Azure</span>
+          <span class="tag">Terraform</span>
+          <span class="tag">Kubernetes</span>
+          <span class="tag">FinOps</span>
+          <span class="tag">Automation</span>
+        </div>
+
+        <p class="project-desc">
+          Intelligent cloud optimization workflows focused on infrastructure efficiency,
+          governance, and cost visibility.
+        </p>
+      </div>
+
+      <!-- Project 4 -->
+      <div class="skill-card fade-in">
+        <div class="skill-card-icon">📡</div>
+
+        <h3>Observability & Reliability Platform</h3>
+
+        <div class="skill-tags">
+          <span class="tag">Prometheus</span>
+          <span class="tag">Grafana</span>
+          <span class="tag">Datadog</span>
+          <span class="tag">ELK Stack</span>
+          <span class="tag">OpenTelemetry</span>
+        </div>
+
+        <p class="project-desc">
+          Unified observability platform enabling proactive monitoring,
+          alerting, tracing, and production reliability insights.
+        </p>
+      </div>
+
+      <!-- Project 5 -->
+      <div class="skill-card fade-in">
+        <div class="skill-card-icon">🔐</div>
+
+        <h3>DevSecOps Supply Chain Security</h3>
+
+        <div class="skill-tags">
+          <span class="tag">SBOM</span>
+          <span class="tag">SLSA</span>
+          <span class="tag">Trivy</span>
+          <span class="tag">Checkov</span>
+          <span class="tag">OPA</span>
+          <span class="tag">Zero Trust</span>
+        </div>
+
+        <p class="project-desc">
+          Secure software supply chain framework integrating vulnerability scanning,
+          compliance validation, and artifact integrity controls.
+        </p>
+      </div>
+
+      <!-- Project 6 -->
+      <div class="skill-card fade-in">
+        <div class="skill-card-icon">⚡</div>
+
+        <h3>Cloud-Native Automation Framework</h3>
+
+        <div class="skill-tags">
+          <span class="tag">Python</span>
+          <span class="tag">FastAPI</span>
+          <span class="tag">Terraform</span>
+          <span class="tag">Kubernetes</span>
+          <span class="tag">Event-Driven</span>
+        </div>
+
+        <p class="project-desc">
+          Reusable automation framework for infrastructure orchestration,
+          operational tooling, and cloud-native workflows.
+        </p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+  <!-- CERTIFICATIONS & EDUCATION -->
+<section id="certifications">
+  <div class="container">
+
+    <div class="section-header fade-in">
+      <span class="section-num">03</span>
+      <div class="section-line"></div>
+      <h2>Certifications &amp; Education</h2>
+    </div>
+
+    <div class="cert-layout">
+
+      <!-- LEFT SIDE -->
+      <div class="education-panel fade-in">
+
+        <div class="education-icon">
+          🎓
+        </div>
+
+        <h3>Master’s in Computer Science</h3>
+
+        <p>
+          Youngstown State University
+        </p>
+
+        <span class="education-badge">
+          GPA: 4.0 / 4.0
+        </span>
+
+      </div>
+
+      <!-- RIGHT SIDE -->
+      <div class="cert-timeline fade-in">
+
+        <div class="cert-item">
+          <div class="cert-dot"></div>
+
+          <div class="cert-content">
+            <h4>AWS Certified Solutions Architect</h4>
+
+            <span>
+              Amazon Web Services · Associate
+            </span>
+          </div>
+        </div>
+
+        <div class="cert-item">
+          <div class="cert-dot"></div>
+
+          <div class="cert-content">
+            <h4>Azure Security Engineer Associate</h4>
+
+            <span>
+              Microsoft Azure · AZ-500
+            </span>
+          </div>
+        </div>
+
+        <div class="cert-item">
+          <div class="cert-dot"></div>
+
+          <div class="cert-content">
+            <h4>Certified Kubernetes Administrator</h4>
+
+            <span>
+              CNCF · CKA
+            </span>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+</section>
+  <!-- CONTACT -->
+<section id="contact">
+  <div class="container">
+
+    <div class="contact-grid">
+
+      <!-- LEFT -->
+      <div class="contact-text fade-in">
+
+        <div class="section-header" style="margin-bottom:1rem">
+          <span class="section-num">05</span>
+          <div class="section-line"></div>
+        </div>
+
+        <h2>Let’s Build Reliable Systems</h2>
+
+        <p>
+           Actively seeking DevOps, Site Reliability Engineering (SRE),
+           Cloud Infrastructure, Platform Engineering, and DevSecOps opportunities
+           focused on automation, scalability, reliability,
+           and cloud-native technologies. 
+            <span class="highlight">
+            Open to onsite, hybrid, and remote roles across the United States.
+          </span>
+        </p>
+
+        <p class="contact-subtext">
+          Interested in modern cloud platforms, Kubernetes,
+          automation, observability, AI-powered infrastructure,
+          and large-scale distributed systems.
+        </p>
+
+        <a href="mailto:srp3364@gmail.com" class="btn btn-primary">
+          ✉ Get In Touch
+        </a>
+
+      </div>
+
+      <!-- RIGHT -->
+      <div class="contact-links fade-in">
+
+        <!-- EMAIL -->
+        <a href="mailto:srp3364@gmail.com" class="contact-link">
+
+          <span class="contact-link-icon">✉</span>
+
+          <div>
+            <strong>Email</strong>
+            <span>srp3364@gmail.com</span>
+          </div>
+
+        </a>
+
+        <!-- LINKEDIN -->
+        <a href="https://www.linkedin.com/in/ramya-p-632572234"
+           target="_blank"
+           class="contact-link">
+
+          <span class="contact-link-icon">🔗</span>
+
+          <div>
+            <strong>LinkedIn</strong>
+            <span>linkedin.com/in/ramya-p-632572234</span>
+          </div>
+
+        </a>
+
+      </div>
+
+    </div>
+
+  </div>
+</section>
+  <footer>
+    <p>© 2025 Ramya P · Built with HTML/CSS · Deployed on Netlify</p>
+  </footer>
+
+  <script>
+    // Intersection Observer for fade-in animations
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry, i) => {
+        if (entry.isIntersecting) {
+          setTimeout(() => entry.target.classList.add('visible'), i * 80);
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.1 });
+
+    document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>
